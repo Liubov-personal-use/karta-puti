@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карта пути — лицей 2027</title>
+<style>
+  :root{
+    --bg:#ffffff; --panel:#ffffff; --panel2:#f3edf2; --line:#dccfd9;
+    --text:#1d1420; --muted:#55475b; --rose:#c22f66; --rose2:#e0709a;
+    --violet:#6a55e0; --ok:#157a45; --warn:#a85400; --far:#6f6276;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:28px 16px 60px}
+  h1{font-size:30px;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+  h2{font-size:20px;margin:38px 0 6px}
+  .lead{color:var(--muted);margin:0 0 18px}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 1px 3px rgba(60,30,60,.06)}
+  .hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .big{font-size:64px;font-weight:800;line-height:1;color:var(--rose);font-variant-numeric:tabular-nums}
+  .big small{font-size:18px;color:var(--muted);font-weight:500}
+  .hero p{margin:0;flex:1;min-width:220px}
+  /* track */
+  .track{position:relative;height:150px;margin:26px 6px 0}
+  .rail{position:absolute;left:0;right:0;top:70px;height:12px;border-radius:8px;background:var(--panel2);overflow:hidden}
+  .fill{height:100%;background:linear-gradient(90deg,var(--rose2),var(--rose));width:0;transition:width .35s}
+  .you{position:absolute;top:44px;transform:translateX(-50%);transition:left .35s;text-align:center;font-weight:700;font-size:13px;color:var(--rose);white-space:nowrap}
+  .you:after{content:"";display:block;width:16px;height:16px;border-radius:50%;background:var(--rose);border:3px solid var(--bg);margin:4px auto 0;box-shadow:0 0 0 2px var(--rose)}
+  .mk{position:absolute;top:64px;transform:translateX(-50%);width:2px;height:24px;background:#a394a8}
+  .mk span{position:absolute;left:50%;transform:translateX(-50%);font-size:11px;color:var(--muted);white-space:nowrap;text-align:center;line-height:1.2}
+  .mk.above span{bottom:30px} .mk.below span{top:30px}
+  .mk.open{background:var(--ok)} .mk.open span{color:var(--ok)}
+  /* controls */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}
+  .ctl label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
+  .ctl b{color:var(--rose);font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%;accent-color:var(--rose);height:28px}
+  .grades{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .g{background:var(--panel2);border-radius:12px;padding:8px 10px}
+  .g div{font-size:12px;color:var(--muted);margin-bottom:4px}
+  select{width:100%;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:16px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+  button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;cursor:pointer}
+  button.on{background:var(--rose);border-color:var(--rose);color:#fff;font-weight:700}
+  .chk{display:flex;gap:10px;align-items:center;font-size:14px;margin-top:6px}
+  .chk input{width:20px;height:20px;accent-color:var(--rose)}
+  /* cards */
+  .cards{display:grid;gap:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .card.open{border-color:var(--ok);background:#f1faf5}
+  .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .name{font-weight:700}
+  .meta{font-size:13px;color:var(--muted)}
+  .st{font-size:13px;font-weight:700;white-space:nowrap}
+  .st.ok{color:var(--ok)} .st.no{color:var(--warn)}
+  .bar{position:relative;height:10px;background:var(--panel2);border-radius:6px;margin:10px 0 6px;overflow:hidden}
+  .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--rose);border-radius:6px;transition:width .35s}
+  .bar i.ex{background:var(--violet)}
+  .card.open .bar i:first-child{background:var(--ok)}
+  .tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+  /* power-ups */
+  .ups{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .up{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .up .n{font-size:26px;font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums}
+  .up p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+  ol{padding-left:20px;margin:8px 0 0} li{margin:6px 0}
+  .foot{font-size:12px;color:var(--far);margin-top:34px}
+  @media(max-width:640px){
+    h1{font-size:25px}.big{font-size:52px}
+    .grid,.ups{grid-template-columns:1fr}.grades{grid-template-columns:1fr 1fr}
+    .mk span{font-size:10px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Ева, это твоя карта пути в лицей</h1>
+  <p class="lead">В лицей берут по баллам. Здесь видно, сколько их у тебя сейчас, сколько нужно для каждой школы и что именно их добавляет. До экзамена ещё пять месяцев.</p>
+
+  <div class="panel">
+    <div class="hero">
+      <div class="big"><span id="heroPts">0</span> <small>из 200</small></div>
+      <p id="heroText"></p>
+    </div>
+    <div class="track" id="track">
+      <div class="rail"><div class="fill" id="fill"></div></div>
+      <div class="you" id="you">ты</div>
+    </div>
+  </div>
+
+  <h2>Подвигай и посмотри, что изменится</h2>
+  <p class="sub">Баллы складываются из экзамена E8 и годовых оценок. Меняй ползунки — двери ниже будут открываться.</p>
+
+  <div class="row">
+    <button id="pNow" class="on">Сейчас</button>
+    <button id="pPlan">План на весну</button>
+    <button id="pMax">Уровень «мечта»</button>
+  </div>
+
+  <div class="panel">
+    <div class="grid">
+      <div class="ctl"><label>E8 математика <b id="vMat"></b></label><input type="range" id="mat" min="0" max="100" step="1"></div>
+      <div class="ctl"><label>E8 польский <b id="vPol"></b></label><input type="range" id="pol" min="0" max="100" step="1"></div>
+      <div class="ctl"><label>E8 английский <b id="vEng"></b></label><input type="range" id="eng" min="0" max="100" step="1"></div>
+      <div class="ctl"><label>Экзамен по рисунку (только Cervantes) <b id="vArt"></b></label><input type="range" id="art" min="0" max="100" step="1"></div>
+    </div>
+    <p class="sub" style="margin:16px 0 8px">Годовые оценки в аттестате</p>
+    <div class="grades" id="grades"></div>
+    <label class="chk"><input type="checkbox" id="vol"> Волонтёрство записано в аттестат (+3)</label>
+  </div>
+
+  <h2>Какие двери открыты</h2>
+  <p class="sub">Порог — балл последнего принятого в прошлом году. В 2027 он сдвинется, поэтому хорошо иметь запас 5–10 баллов.</p>
+  <div id="cards" class="cards"></div>
+
+  <h2>Что сколько даёт</h2>
+  <div class="ups">
+    <div class="up"><div class="n">+6</div><p>Четвёрка вместо тройки по одному предмету в аттестате. По четырём предметам — <b style="color:var(--text)">+24</b>.</p></div>
+    <div class="up"><div class="n">+7</div><p>Математика на E8: с 40% до 60%.</p></div>
+    <div class="up"><div class="n">+3,5</div><p>Польский на E8: каждые +10%.</p></div>
+    <div class="up"><div class="n">+3</div><p>Волонтёрство, если его запишут в аттестат. И ещё +3 за пятёрку вместо четвёрки.</p></div>
+  </div>
+
+  <h2>С чего начать</h2>
+  <div class="panel">
+    <ol>
+      <li><b>Сдавать всё, что задано.</b> Несданная работа бьёт по годовой оценке сильнее, чем слабая. Оценки — самый быстрый способ набрать баллы.</li>
+      <li><b>Математика:</b> степени, корни и аккуратный счёт. Одну тему за раз.</li>
+      <li><b>Польский:</b> перед каждой контрольной по лектуре — план событий на одну страницу, 10 пунктов.</li>
+      <li><b>Английский:</b> просто держать уровень. Он уже работает на тебя.</li>
+      <li><b>Если хочешь в Cervantes:</b> с января курс рисунка и живописи — натюрморт красками и рисунок на тему.</li>
+    </ol>
+  </div>
+
+  <p class="foot">Пороги — набор 2026/27 (сайты школ и otouczelnie.pl), правила подсчёта — 2026 года; на 2027 могут измениться. «Сейчас» — пробный E8 в декабре 2026 и примерные годовые оценки. В заявлении можно указать сколько угодно школ и классов, в порядке желания.</p>
+</div>
+
+<script>
+const PTS={6:18,5:17,4:14,3:8,2:2};
+const SUBJ=[["gPol","Польский"],["gMat","Математика"],["gEng","Английский"],["gBio","Биология"],["gGeo","География"],["gHis","История / WOS"]];
+const PRESETS={
+  now:{pol:65,mat:40,eng:94,art:50,gPol:3,gMat:3,gEng:6,gBio:3,gGeo:4,gHis:3,vol:false},
+  plan:{pol:75,mat:60,eng:95,art:70,gPol:4,gMat:4,gEng:6,gBio:4,gGeo:4,gHis:4,vol:true},
+  max:{pol:88,mat:85,eng:97,art:85,gPol:5,gMat:5,gEng:6,gBio:5,gGeo:5,gHis:5,vol:true}
+};
+// extra(s): points for the two class-specific subjects
+const CLASSES=[
+  {tier:"Мечта",name:"Sobieski — психолого-социальный",meta:"Czerniakowska 128 · психология и биология",thr:160.85,extra:s=>PTS[s.gBio]+PTS[s.gEng],short:"Sobieski псих."},
+  {tier:"Мечта",name:"Cervantes — 1C художественный",meta:"Zakrzewska 24A · история искусства, испанский; экзамен по рисунку",thr:204.20,extra:s=>PTS[s.gGeo]+PTS[s.gHis],art:true},
+  {tier:"Тоже интересно и ближе по баллам",name:"Sobieski — музыкально-театральный",meta:"Та же школа, что и мечта · есть творческое испытание",thr:143.70,extra:s=>PTS[s.gHis]+PTS[s.gEng],short:"Sobieski театр"},
+  {tier:"Тоже интересно и ближе по баллам",name:"Chałubiński (LXVIII) — психологический",meta:"Narbutta 31, Mokotów · английский, биология, география",thr:132.30,extra:s=>PTS[s.gEng]+Math.max(PTS[s.gBio],PTS[s.gGeo]),short:"LXVIII псих."},
+  {tier:"Тоже интересно и ближе по баллам",name:"CLVI LO — гуманитарный",meta:"Podchorążych 49/61 · польский, история",thr:132.70,extra:s=>PTS[s.gEng]+PTS[s.gHis]},
+  {tier:"Запасные варианты",name:"Schuman (CX) — языковой",meta:"Sobieskiego 68 · английский, немецкий или испанский, география",thr:123.25,extra:s=>PTS[s.gGeo]+PTS[s.gEng],short:"CX"},
+  {tier:"Запасные варианты",name:"Chałubiński (LXVIII) — журналистский",meta:"Narbutta 31 · польский, английский, история",thr:121.70,extra:s=>PTS[s.gEng]+PTS[s.gHis]},
+  {tier:"Запасные варианты",name:"Potocki (XXXVIII) — проектный класс eTwinning",meta:"Wiertnicza 26 · проекты на английском, но расширенная математика",thr:82.05,extra:s=>PTS[s.gHis]+PTS[s.gEng],short:"Potocki"}
+];
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toFixed(1).replace(".",",").replace(/,0$/,"");
+const fmtT=n=>n.toFixed(2).replace(".",",");
+
+// build grade selects
+$("grades").innerHTML=SUBJ.map(([id,l])=>`<div class="g"><div>${l}</div><select id="${id}">${[6,5,4,3,2].map(v=>`<option value="${v}">${v}</option>`).join("")}</select></div>`).join("");
+
+// track markers (200-scale classes with a short label)
+const TMIN=70,TMAX=175, pos=v=>Math.max(0,Math.min(100,(v-TMIN)/(TMAX-TMIN)*100));
+const marks=CLASSES.filter(c=>c.short);
+marks.forEach((c,i)=>{const d=document.createElement("div");d.className="mk "+(i%2?"below":"above");d.style.left=pos(c.thr)+"%";d.dataset.i=CLASSES.indexOf(c);d.innerHTML=`<span>${c.short}<br>${fmtT(c.thr)}</span>`;$("track").appendChild(d);});
+
+function state(){const s={};["pol","mat","eng","art"].forEach(k=>s[k]=+$(k).value);SUBJ.forEach(([id])=>s[id]=+$(id).value);s.vol=$("vol").checked;return s;}
+function setState(p){["pol","mat","eng","art"].forEach(k=>$(k).value=p[k]);SUBJ.forEach(([id])=>$(id).value=p[id]);$("vol").checked=p.vol;render();}
+function base(s){return s.pol*.35+s.mat*.35+s.eng*.3+PTS[s.gPol]+PTS[s.gMat]+(s.vol?3:0);}
+
+function render(){
+  const s=state(), b=base(s);
+  $("vMat").textContent=s.mat+"%";$("vPol").textContent=s.pol+"%";$("vEng").textContent=s.eng+"%";$("vArt").textContent=s.art+" из 100";
+  let html="",tier="",open=0,total200=0;
+  CLASSES.forEach((c,i)=>{
+    const p=b+c.extra(s), full=c.art?p+s.art:p, ok=full>=c.thr, max=c.art?300:200;
+    if(!c.art){total200++; if(ok)open++;}
+    if(c.tier!==tier){tier=c.tier;html+=`<div class="tag">${tier}</div>`;}
+    let st, bars;
+    if(c.art){
+      const need=c.thr-p;
+      st=ok?`Проходишь, запас ${fmt(full-c.thr)}`:(need>100?`Не хватит даже 100 за рисунок`:`Нужно ${fmt(need)} из 100 за рисунок`);
+      bars=`<i style="width:${p/max*100}%"></i><i class="ex" style="left:${p/max*100}%;width:${s.art/max*100}%"></i>`;
+    }else{
+      st=ok?`Проходишь, запас ${fmt(full-c.thr)}`:`Ещё ${fmt(c.thr-full)}`;
+      bars=`<i style="width:${Math.min(100,full/c.thr*100)}%"></i>`;
+    }
+    html+=`<div class="card ${ok?"open":""}"><div class="top"><div class="name">${c.name}</div><div class="st ${ok?"ok":"no"}">${st}</div></div>
+      <div class="bar">${bars}</div>
+      <div class="meta">У тебя ${fmt(full)} · порог ${fmtT(c.thr)} из ${max} · ${c.meta}</div></div>`;
+    const mk=document.querySelector(`.mk[data-i="${i}"]`); if(mk) mk.classList.toggle("open",ok);
+  });
+  $("cards").innerHTML=html;
+  const hero=b+CLASSES[0].extra(s), gap=CLASSES[0].thr-hero;
+  $("heroPts").textContent=fmt(hero);
+  $("heroText").innerHTML=gap>0
+    ? `Так тебя посчитает Sobieski. До психологического класса — <b>${fmt(gap)}</b> баллов. Открыто дверей: <b>${open} из ${total200}</b> (без Cervantes — там ещё экзамен по рисунку).`
+    : `Так тебя посчитает Sobieski. Психологический класс открыт, запас <b>${fmt(-gap)}</b>. Открыто дверей: <b>${open} из ${total200}</b>.`;
+  $("fill").style.width=pos(hero)+"%"; $("you").style.left=pos(hero)+"%";
+}
+document.querySelectorAll("input,select").forEach(e=>e.addEventListener("input",()=>{document.querySelectorAll(".row button").forEach(b=>b.classList.remove("on"));render();}));
+[["pNow","now"],["pPlan","plan"],["pMax","max"]].forEach(([id,k])=>$(id).onclick=()=>{setState(PRESETS[k]);document.querySelectorAll(".row button").forEach(b=>b.classList.remove("on"));$(id).classList.add("on");});
+setState(PRESETS.now);
+</script>
+</body>
+</html>
