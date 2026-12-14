@@ -142,19 +142,19 @@
 
 <script>
 const PTS={6:18,5:17,4:14,3:8,2:2};
-const SUBJ=[["gPol","Польский"],["gMat","Математика"],["gEng","Английский"],["gBio","Биология"],["gGeo","География"],["gHis","История / WOS"]];
+const SUBJ=[["gPol","Польский"],["gMat","Математика"],["gEng","Английский"],["gBio","Биология"],["gGeo","География"],["gHis","История"],["gWos","WOS"]];
 const PRESETS={
-  now:{pol:65,mat:40,eng:94,art:50,gPol:3,gMat:3,gEng:6,gBio:3,gGeo:4,gHis:3,vol:false},
-  plan:{pol:75,mat:60,eng:95,art:70,gPol:4,gMat:4,gEng:6,gBio:4,gGeo:4,gHis:4,vol:true},
-  max:{pol:88,mat:85,eng:97,art:85,gPol:5,gMat:5,gEng:6,gBio:5,gGeo:5,gHis:5,vol:true}
+  now:{pol:65,mat:40,eng:94,art:50,gPol:3,gMat:3,gEng:6,gBio:3,gGeo:4,gHis:3,gWos:4,vol:false},
+  plan:{pol:75,mat:60,eng:95,art:70,gPol:4,gMat:4,gEng:6,gBio:4,gGeo:4,gHis:4,gWos:4,vol:true},
+  max:{pol:88,mat:85,eng:97,art:85,gPol:5,gMat:5,gEng:6,gBio:5,gGeo:5,gHis:5,gWos:5,vol:true}
 };
 // extra(s): points for the two class-specific subjects
 const CLASSES=[
   {tier:"Мечта",name:"Sobieski — психолого-социальный",meta:"Czerniakowska 128 · психология и биология",thr:160.85,extra:s=>PTS[s.gBio]+PTS[s.gEng],short:"Sobieski псих."},
-  {tier:"Мечта",name:"Cervantes — 1C художественный",meta:"Zakrzewska 24A · история искусства, испанский; экзамен по рисунку",thr:204.20,extra:s=>PTS[s.gGeo]+PTS[s.gHis],art:true},
+  {tier:"Мечта",name:"Cervantes — 1C художественный",meta:"Zakrzewska 24A · история искусства, испанский; экзамен по рисунку; в зачёт идёт лучшая из истории и WOS",thr:204.20,extra:s=>PTS[s.gGeo]+Math.max(PTS[s.gHis],PTS[s.gWos]),art:true},
   {tier:"Тоже интересно и ближе по баллам",name:"Sobieski — музыкально-театральный",meta:"Та же школа, что и мечта · есть творческое испытание",thr:143.70,extra:s=>PTS[s.gHis]+PTS[s.gEng],short:"Sobieski театр"},
   {tier:"Тоже интересно и ближе по баллам",name:"Chałubiński (LXVIII) — психологический",meta:"Narbutta 31, Mokotów · английский, биология, география",thr:132.30,extra:s=>PTS[s.gEng]+Math.max(PTS[s.gBio],PTS[s.gGeo]),short:"LXVIII псих."},
-  {tier:"Тоже интересно и ближе по баллам",name:"CLVI LO — гуманитарный",meta:"Podchorążych 49/61 · польский, история",thr:132.70,extra:s=>PTS[s.gEng]+PTS[s.gHis]},
+  {tier:"Тоже интересно и ближе по баллам",name:"CLVI LO — гуманитарный",meta:"Podchorążych 49/61 · польский, история; в зачёт идёт лучшая из истории и WOS",thr:132.70,extra:s=>PTS[s.gEng]+Math.max(PTS[s.gHis],PTS[s.gWos])},
   {tier:"Запасные варианты",name:"Schuman (CX) — языковой",meta:"Sobieskiego 68 · английский, немецкий или испанский, география",thr:123.25,extra:s=>PTS[s.gGeo]+PTS[s.gEng],short:"CX"},
   {tier:"Запасные варианты",name:"Chałubiński (LXVIII) — журналистский",meta:"Narbutta 31 · польский, английский, история",thr:121.70,extra:s=>PTS[s.gEng]+PTS[s.gHis]},
   {tier:"Запасные варианты",name:"Potocki (XXXVIII) — проектный класс eTwinning",meta:"Wiertnicza 26 · проекты на английском, но расширенная математика",thr:82.05,extra:s=>PTS[s.gHis]+PTS[s.gEng],short:"Potocki"}
