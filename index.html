@@ -52,6 +52,15 @@
   .cards{display:grid;gap:12px}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
   .card.open{border-color:var(--ok);background:#f1faf5}
+  .card summary{list-style:none;cursor:pointer;display:block}
+  .card summary::-webkit-details-marker{display:none}
+  .card summary:focus-visible{outline:2px solid var(--rose);outline-offset:4px;border-radius:8px}
+  .more{margin-top:8px;font-size:13px;font-weight:700;color:var(--rose)}
+  .more::after{content:" ▾"} details[open] .more::after{content:" ▴"}
+  .more .m2{display:none} details[open] .more .m1{display:none} details[open] .more .m2{display:inline}
+  .info{margin:12px 0 2px;padding-top:12px;border-top:1px solid var(--line);display:grid;grid-template-columns:120px 1fr;gap:8px 14px;font-size:14px;line-height:1.5}
+  .info a{color:var(--rose);font-weight:700}
+  .info dt{color:var(--muted);font-weight:700} .info dd{margin:0;color:var(--text)}
   .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
   .name{font-weight:700}
   .meta{font-size:13px;color:var(--muted)}
@@ -71,6 +80,7 @@
   .foot{font-size:12px;color:var(--far);margin-top:34px}
   @media(max-width:640px){
     h1{font-size:25px}.big{font-size:52px}
+    .info{grid-template-columns:1fr;gap:2px} .info dd{margin-bottom:8px}
     .grid,.ups{grid-template-columns:1fr}.grades{grid-template-columns:1fr 1fr}
     .mk span{font-size:10px}
   }
@@ -115,7 +125,7 @@
   </div>
 
   <h2>Какие двери открыты</h2>
-  <p class="sub">Порог — балл последнего принятого в прошлом году. В 2027 он сдвинется, поэтому хорошо иметь запас 5–10 баллов.</p>
+  <p class="sub">Порог — балл последнего принятого в прошлом году. В 2027 он сдвинется, поэтому хорошо иметь запас 5–10 баллов. Нажми на школу, чтобы прочитать о ней подробнее.</p>
   <div id="cards" class="cards"></div>
 
   <h2>Что сколько даёт</h2>
@@ -149,6 +159,8 @@ const PRESETS={
   max:{pol:88,mat:85,eng:97,art:85,gPol:5,gMat:5,gEng:6,gBio:5,gGeo:5,gHis:5,gWos:5,vol:true}
 };
 // extra(s): points for the two class-specific subjects
+const INFO=[[["Школа", "LXXV LO im. Jana III Sobieskiego, ul. Czerniakowska 128, Śródmieście, рядом со стадионом Legii. Около 25 классов, из них 7 первых."], ["Чему учат", "Расширенные польский и биология. Психологические и коммуникативные мастерские, дебаты, разбор случаев из жизни, исследовательские проекты, встречи с психологами. Отдельного предмета «психология» нет."], ["Языки", "Английский и второй на выбор: немецкий, французский или испанский. Немецкий можно продолжить."], ["Как поступить", "Только баллы, отдельного экзамена нет. В зачёт идут польский, математика, биология и английский."], ["Пороги", "2026 год: 160,85 (группа с немецким), 163,40 (с французским), 166,85 (с испанским). Класс открыли в 2026 году, более ранних порогов нет."], ["Жизнь школы", "Хор, студия звука, кинофестиваль FOKUS, журналистика, обмен с Францией. В школе пять психологов и педагогов и программа поддержки от старших учеников."], ["Рейтинг", "Perspektywy 2026: 69-е место в Варшаве, серебряный щит."], ["Что учесть", "Класс новый: выпускников и отзывов о нём ещё нет. Биология здесь и расширенный предмет, и оценка в зачёт, поэтому её стоит подтянуть уже сейчас."], ["Сайт", "sobieski.edu.pl"]], [["Школа", "XXXIV LO im. Miguela de Cervantesa, ul. Zakrzewska 24A, Mokotów. Около 24 классов."], ["Чему учат", "Расширенные польский, история искусства и испанский. В школе есть художественная секция с галереей работ. Сколько часов рисунка и живописи в неделю, на сайте не указано — стоит спросить."], ["Языки", "Английский и испанский на расширенном уровне. Можно ли начать испанский с нуля, нужно уточнить в школе."], ["Как поступить", "Баллы плюс экзамен по рисунку: 3 часа, две работы на листе B3 — натюрморт водными красками и рисунок на заданную тему. За экзамен дают до 100 баллов, портфолио не нужно. В зачёт идут польский, математика, география и лучшая из истории и WOS."], ["Пороги", "Из 300: 204,20 в 2026 году, 214,25 в 2025-м, 181,40 в 2024-м. Порог сильно меняется от года к году."], ["Жизнь школы", "Хор, театр, театр на испанском. Другие классы: языковой, историко-обществоведческий, двуязычный испанский."], ["Рейтинг", "Perspektywy 2026: 39-е место в Варшаве, золотой щит."], ["Что учесть", "Экзамен — академический: натюрморт с натуры и рисунок. К нему готовятся на курсах, обычно несколько месяцев. История искусства идёт на польском."], ["Сайт", "cervantes.edupage.org"]], [["Школа", "Та же LXXV LO Sobieski, ul. Czerniakowska 128 — класс 1E."], ["Чему учат", "Расширенные польский и история. Музыка, театр, сцена; в школе есть хор и студия звука."], ["Как поступить", "Баллы плюс творческое испытание; его формат нужно уточнить в школе. В зачёт идут польский, математика, история и английский."], ["Пороги", "2026 год: от 143,70 до 152,05 в зависимости от языковой группы."], ["Что учесть", "Это способ попасть в ту же школу и к тем же людям, если на психологический класс баллов не хватит. Но расширенная история — это много дат и текстов."]], [["Школа", "LXVIII LO im. Tytusa Chałubińskiego, ul. Narbutta 31, Mokotów — класс 1t2."], ["Чему учат", "Расширенные английский, биология и география. Это единственный психологический класс в списке с расширенным английским."], ["Как поступить", "Только баллы. В зачёт идут польский, математика, английский и биология или география; какую из двух берут, нужно подтвердить в школе — здесь посчитана лучшая."], ["Пороги", "132,30 в 2026 году. Годом раньше такого класса не было."], ["Что учесть", "Самая близкая замена психологическому классу Sobieski: та же тема, а порог ниже почти на 30 баллов. Английский здесь работает на тебя дважды — и на экзамене, и в аттестате."]], [["Школа", "CLVI LO Integracyjne «Przy Łazienkach Królewskich», ul. Podchorążych 49/61 — класс 1A. Школа интеграционная: в классах учатся и ребята с особыми потребностями."], ["Чему учат", "Расширенные польский и история."], ["Как поступить", "Только баллы. В зачёт идут польский, математика, английский и лучшая из истории и WOS."], ["Пороги", "132,70 в 2026 году и 132,45 в 2025-м — порог держится ровно, это редкость."], ["Что учесть", "Профиль гуманитарный: много чтения и письма по-польски. Зато предсказуемый порог и английский в зачёте."]], [["Школа", "CX LO im. Roberta Schumana, ul. Sobieskiego 68, Mokotów — класс 1A, языково-туристический."], ["Чему учат", "Расширенные английский, второй язык (немецкий или испанский) и география."], ["Как поступить", "Только баллы. В зачёт идут польский, математика, география и английский."], ["Пороги", "2026 год: 123,25 в одной языковой группе и 139,95 в другой. 2025 год: 128,65 и 137,10. Какая группа с каким языком, нужно уточнить."], ["Что учесть", "Здесь считаются твои сильные стороны — английский и география, а немецкий можно продолжить. В этой же школе есть медийно-правовой класс, но там в зачёт идут история и WOS, а английский не считается."]], [["Школа", "Та же LXVIII LO Chałubińskiego, ul. Narbutta 31 — класс 1w."], ["Чему учат", "Расширенные польский, английский и история. Журналистика и медиа."], ["Как поступить", "Только баллы. В зачёт идут польский, математика, английский и история."], ["Пороги", "2026 год: 121,70 и 123,05 по группам. 2025 год: 121,40."], ["Что учесть", "Порог стабильный, английский расширенный. Школа та же, что у психологического класса, поэтому в заявлении их можно поставить подряд."]], [["Школа", "XXXVIII LO im. Stanisława Kostki Potockiego, ul. Wiertnicza 26, Wilanów — класс 1g."], ["Чему учат", "Проекты eTwinning: совместная работа со школами из других стран, на английском. При этом расширенная математика."], ["Как поступить", "Только баллы. В зачёт идут польский, математика, история и английский."], ["Пороги", "2026 год: 124,65 в одной группе и 82,05 в другой. Здесь показан нижний — он проходной уже сейчас."], ["Что учесть", "Это страховка, а не цель: математика тут главный предмет. В заявлении этот класс ставят в конец списка, чтобы наверняка остаться с местом."]]];
+const OPENED=new Set();
 const CLASSES=[
   {tier:"Мечта",name:"Sobieski — психолого-социальный",meta:"Czerniakowska 128 · психология и биология",thr:160.85,extra:s=>PTS[s.gBio]+PTS[s.gEng],short:"Sobieski псих."},
   {tier:"Мечта",name:"Cervantes — 1C художественный",meta:"Zakrzewska 24A · история искусства, испанский; экзамен по рисунку; в зачёт идёт лучшая из истории и WOS",thr:204.20,extra:s=>PTS[s.gGeo]+Math.max(PTS[s.gHis],PTS[s.gWos]),art:true},
@@ -192,9 +204,11 @@ function render(){
       st=ok?`Проходишь, запас ${fmt(full-c.thr)}`:`Ещё ${fmt(c.thr-full)}`;
       bars=`<i style="width:${Math.min(100,full/c.thr*100)}%"></i>`;
     }
-    html+=`<div class="card ${ok?"open":""}"><div class="top"><div class="name">${c.name}</div><div class="st ${ok?"ok":"no"}">${st}</div></div>
+    html+=`<details class="card ${ok?"open":""}" data-i="${i}" ${OPENED.has(i)?"open":""}><summary><div class="top"><div class="name">${c.name}</div><div class="st ${ok?"ok":"no"}">${st}</div></div>
       <div class="bar">${bars}</div>
-      <div class="meta">У тебя ${fmt(full)} · порог ${fmtT(c.thr)} из ${max} · ${c.meta}</div></div>`;
+      <div class="meta">У тебя ${fmt(full)} · порог ${fmtT(c.thr)} из ${max} · ${c.meta}</div>
+      <div class="more"><span class="m1">Подробнее о школе</span><span class="m2">Свернуть</span></div></summary>
+      <dl class="info">${INFO[i].map(([k,v])=>`<dt>${k}</dt><dd>${k==="Сайт"?`<a href="https://${v}/" target="_blank" rel="noopener noreferrer">${v}</a>`:v}</dd>`).join("")}</dl></details>`;
     const mk=document.querySelector(`.mk[data-i="${i}"]`); if(mk) mk.classList.toggle("open",ok);
   });
   $("cards").innerHTML=html;
@@ -207,6 +221,7 @@ function render(){
 }
 document.querySelectorAll("input,select").forEach(e=>e.addEventListener("input",()=>{document.querySelectorAll(".row button").forEach(b=>b.classList.remove("on"));render();}));
 [["pNow","now"],["pPlan","plan"],["pMax","max"]].forEach(([id,k])=>$(id).onclick=()=>{setState(PRESETS[k]);document.querySelectorAll(".row button").forEach(b=>b.classList.remove("on"));$(id).classList.add("on");});
+$("cards").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.i!==undefined){d.open?OPENED.add(+d.dataset.i):OPENED.delete(+d.dataset.i);}},true);
 setState(PRESETS.now);
 </script>
 </body>
